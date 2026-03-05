@@ -1,4 +1,5 @@
-﻿using QuanLyBanHang.Data;
+﻿using ClosedXML.Excel;
+using QuanLyBanHang.Data;
 using Slugify;
 using System.Data;
 
@@ -301,6 +302,114 @@ namespace QuanLyBanHang.Forms
                         picHinhAnh.Top = (pnlKhungAnh.Height - picHinhAnh.Height) / 2;
                     else
                         picHinhAnh.Top = 0;
+                }
+            }
+        }
+
+        private void btnNhap_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog openFileDialog = new OpenFileDialog();
+            openFileDialog.Title = "Nhập dữ liệu từ tập tin Excel";
+            openFileDialog.Filter = "Tập tin Excel|*.xls;*.xlsx";
+            openFileDialog.Multiselect = false;
+            if (openFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    DataTable table = new DataTable();
+                    using (XLWorkbook workbook = new XLWorkbook(openFileDialog.FileName))
+                    {
+                        IXLWorksheet worksheet = workbook.Worksheet(1);
+                        bool firstRow = true;
+                        string readRange = "1:1";
+                        foreach (IXLRow row in worksheet.RowsUsed())
+                        {
+                            // Đọc dòng tiêu đề (dòng đầu tiên)
+                            if (firstRow)
+                            {
+                                readRange = string.Format("{0}:{1}", 1, row.LastCellUsed().Address.ColumnNumber);
+                                foreach (IXLCell cell in row.Cells(readRange))
+                                    table.Columns.Add(cell.Value.ToString());
+                                firstRow = false;
+                            }
+                            else // Đọc các dòng nội dung (các dòng tiếp theo)
+                            {
+                                table.Rows.Add();
+                                int cellIndex = 0;
+                                foreach (IXLCell cell in row.Cells(readRange))
+                                {
+                                    table.Rows[table.Rows.Count - 1][cellIndex] = cell.Value.ToString();
+                                    cellIndex++;
+                                }
+                            }
+                        }
+                        if (table.Rows.Count > 0)
+                        {
+                            foreach (DataRow r in table.Rows)
+                            {
+                                SanPham sp = new SanPham();
+                                sp.HangSanXuatID = Convert.ToInt32(r["HangSanXuatID"].ToString());
+                                sp.LoaiSanPhamID = Convert.ToInt32(r["HangSanXuatID"].ToString());
+                                sp.TenSanPham = r["TenSanPham"].ToString();
+                                sp.DonGia = r["DonGia"].ToString() == "" ? 0 : Convert.ToInt32(r["DonGia"].ToString());
+                                sp.Soluong = r["SoLuong"].ToString() == "" ? 0 : Convert.ToInt32(r["SoLuong"].ToString());
+                                sp.HinhAnh = r["HinhAnh"].ToString();
+                                sp.MoTa = r["MoTa"].ToString();
+                                context.SanPham.Add(sp);
+                            }
+                            context.SaveChanges();
+                            MessageBox.Show("Đã nhập thành công " + table.Rows.Count + " dòng.", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            frmSanPham_Load(sender, e);
+                        }
+                        if (firstRow)
+                            MessageBox.Show("Tập tin Excel rỗng.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                }
+            }
+        }
+
+        private void btnXuat_Click(object sender, EventArgs e)
+        {
+            SaveFileDialog saveFileDialog = new SaveFileDialog();
+            saveFileDialog.Title = "Xuất dữ liệu ra tập tin Excel";
+            saveFileDialog.Filter = "Tập tin Excel|*.xls;*.xlsx";
+            saveFileDialog.FileName = "SanPham_" + DateTime.Now.ToShortDateString().Replace("/", "_") + ".xlsx";
+            if (saveFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    DataTable table = new DataTable();
+                    table.Columns.AddRange(new DataColumn[8] {
+                        new DataColumn("ID", typeof(int)),
+                        new DataColumn("HangSanXuatID", typeof(string)),
+                        new DataColumn("LoaiSanPhamID", typeof(string)),
+                        new DataColumn("TenSanPham", typeof(string)),
+                        new DataColumn("DonGia", typeof(int)),
+                        new DataColumn("SoLuong", typeof(int)),
+                        new DataColumn("HinhAnh", typeof(string)),
+                        new DataColumn("MoTa", typeof(string))
+                    });
+                    var sanPham = context.SanPham.ToList();
+                    if (sanPham != null)
+                    {
+                        foreach (var p in sanPham)
+                            table.Rows.Add(p.ID, p.HangSanXuatID, p.LoaiSanPhamID, p.TenSanPham, p.DonGia, p.Soluong, p.HinhAnh, p.MoTa);
+                    }
+                    using (XLWorkbook wb = new XLWorkbook())
+                    {
+                        var sheet = wb.Worksheets.Add(table, "SanPham");
+                        sheet.Columns().AdjustToContents();
+                        wb.SaveAs(saveFileDialog.FileName);
+                        MessageBox.Show("Đã xuất dữ liệu ra tập tin Excel thành công.", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 }
             }
         }

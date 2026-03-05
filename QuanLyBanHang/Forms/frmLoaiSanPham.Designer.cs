@@ -29,6 +29,8 @@
         private void InitializeComponent()
         {
             groupBox1 = new GroupBox();
+            btnXuat = new Button();
+            btnNhap = new Button();
             btnThoat = new Button();
             btnHuyBo = new Button();
             btnLuu = new Button();
@@ -48,6 +50,8 @@
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(btnXuat);
+            groupBox1.Controls.Add(btnNhap);
             groupBox1.Controls.Add(btnThoat);
             groupBox1.Controls.Add(btnHuyBo);
             groupBox1.Controls.Add(btnLuu);
@@ -56,27 +60,53 @@
             groupBox1.Controls.Add(btnThem);
             groupBox1.Controls.Add(txtTenLoai);
             groupBox1.Controls.Add(label1);
-            groupBox1.Location = new Point(12, 12);
+            groupBox1.Location = new Point(14, 16);
+            groupBox1.Margin = new Padding(3, 4, 3, 4);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(625, 100);
+            groupBox1.Padding = new Padding(3, 4, 3, 4);
+            groupBox1.Size = new Size(760, 133);
             groupBox1.TabIndex = 0;
             groupBox1.TabStop = false;
             groupBox1.Text = "Thông tin loại sản phẩm";
             // 
+            // btnXuat
+            // 
+            btnXuat.Location = new Point(656, 94);
+            btnXuat.Margin = new Padding(3, 4, 3, 4);
+            btnXuat.Name = "btnXuat";
+            btnXuat.Size = new Size(86, 31);
+            btnXuat.TabIndex = 2;
+            btnXuat.Text = "Xuất...";
+            btnXuat.UseVisualStyleBackColor = true;
+            btnXuat.Click += btnXuat_Click;
+            // 
+            // btnNhap
+            // 
+            btnNhap.Location = new Point(564, 94);
+            btnNhap.Margin = new Padding(3, 4, 3, 4);
+            btnNhap.Name = "btnNhap";
+            btnNhap.Size = new Size(86, 31);
+            btnNhap.TabIndex = 2;
+            btnNhap.Text = "Nhập...";
+            btnNhap.UseVisualStyleBackColor = true;
+            btnNhap.Click += btnNhap_Click;
+            // 
             // btnThoat
             // 
-            btnThoat.Location = new Point(544, 61);
+            btnThoat.Location = new Point(472, 94);
+            btnThoat.Margin = new Padding(3, 4, 3, 4);
             btnThoat.Name = "btnThoat";
-            btnThoat.Size = new Size(75, 23);
+            btnThoat.Size = new Size(86, 31);
             btnThoat.TabIndex = 2;
             btnThoat.Text = "Thoát";
             btnThoat.UseVisualStyleBackColor = true;
             // 
             // btnHuyBo
             // 
-            btnHuyBo.Location = new Point(463, 61);
+            btnHuyBo.Location = new Point(379, 94);
+            btnHuyBo.Margin = new Padding(3, 4, 3, 4);
             btnHuyBo.Name = "btnHuyBo";
-            btnHuyBo.Size = new Size(75, 23);
+            btnHuyBo.Size = new Size(86, 31);
             btnHuyBo.TabIndex = 2;
             btnHuyBo.Text = "Hủy bỏ";
             btnHuyBo.UseVisualStyleBackColor = true;
@@ -84,9 +114,10 @@
             // 
             // btnLuu
             // 
-            btnLuu.Location = new Point(382, 61);
+            btnLuu.Location = new Point(287, 94);
+            btnLuu.Margin = new Padding(3, 4, 3, 4);
             btnLuu.Name = "btnLuu";
-            btnLuu.Size = new Size(75, 23);
+            btnLuu.Size = new Size(86, 31);
             btnLuu.TabIndex = 2;
             btnLuu.Text = "Lưu";
             btnLuu.UseVisualStyleBackColor = true;
@@ -94,9 +125,10 @@
             // 
             // btnXoa
             // 
-            btnXoa.Location = new Point(301, 61);
+            btnXoa.Location = new Point(194, 94);
+            btnXoa.Margin = new Padding(3, 4, 3, 4);
             btnXoa.Name = "btnXoa";
-            btnXoa.Size = new Size(75, 23);
+            btnXoa.Size = new Size(86, 31);
             btnXoa.TabIndex = 2;
             btnXoa.Text = "Xóa";
             btnXoa.UseVisualStyleBackColor = true;
@@ -104,9 +136,10 @@
             // 
             // btnSua
             // 
-            btnSua.Location = new Point(220, 61);
+            btnSua.Location = new Point(101, 94);
+            btnSua.Margin = new Padding(3, 4, 3, 4);
             btnSua.Name = "btnSua";
-            btnSua.Size = new Size(75, 23);
+            btnSua.Size = new Size(86, 31);
             btnSua.TabIndex = 2;
             btnSua.Text = "Sửa";
             btnSua.UseVisualStyleBackColor = true;
@@ -114,9 +147,10 @@
             // 
             // btnThem
             // 
-            btnThem.Location = new Point(139, 61);
+            btnThem.Location = new Point(9, 94);
+            btnThem.Margin = new Padding(3, 4, 3, 4);
             btnThem.Name = "btnThem";
-            btnThem.Size = new Size(75, 23);
+            btnThem.Size = new Size(86, 31);
             btnThem.TabIndex = 2;
             btnThem.Text = "Thêm";
             btnThem.UseVisualStyleBackColor = true;
@@ -124,17 +158,18 @@
             // 
             // txtTenLoai
             // 
-            txtTenLoai.Location = new Point(139, 32);
+            txtTenLoai.Location = new Point(159, 43);
+            txtTenLoai.Margin = new Padding(3, 4, 3, 4);
             txtTenLoai.Name = "txtTenLoai";
-            txtTenLoai.Size = new Size(480, 23);
+            txtTenLoai.Size = new Size(583, 27);
             txtTenLoai.TabIndex = 1;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(6, 35);
+            label1.Location = new Point(7, 47);
             label1.Name = "label1";
-            label1.Size = new Size(118, 15);
+            label1.Size = new Size(149, 20);
             label1.TabIndex = 0;
             label1.Text = "Tên loại sản phẩm (*)";
             // 
@@ -147,11 +182,13 @@
             dataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView.Columns.AddRange(new DataGridViewColumn[] { ID, TenLoai });
             dataGridView.Dock = DockStyle.Fill;
-            dataGridView.Location = new Point(3, 19);
+            dataGridView.Location = new Point(3, 24);
+            dataGridView.Margin = new Padding(3, 4, 3, 4);
             dataGridView.MultiSelect = false;
             dataGridView.Name = "dataGridView";
             dataGridView.ReadOnly = true;
-            dataGridView.Size = new Size(619, 298);
+            dataGridView.RowHeadersWidth = 51;
+            dataGridView.Size = new Size(757, 399);
             dataGridView.TabIndex = 1;
             dataGridView.CellContentClick += dataGridView_CellContentClick;
             // 
@@ -159,6 +196,7 @@
             // 
             ID.DataPropertyName = "ID";
             ID.HeaderText = "ID";
+            ID.MinimumWidth = 6;
             ID.Name = "ID";
             ID.ReadOnly = true;
             // 
@@ -166,26 +204,30 @@
             // 
             TenLoai.DataPropertyName = "Tenloai";
             TenLoai.HeaderText = "Tên loại sản phẩm";
+            TenLoai.MinimumWidth = 6;
             TenLoai.Name = "TenLoai";
             TenLoai.ReadOnly = true;
             // 
             // groupBox2
             // 
             groupBox2.Controls.Add(dataGridView);
-            groupBox2.Location = new Point(12, 118);
+            groupBox2.Location = new Point(14, 157);
+            groupBox2.Margin = new Padding(3, 4, 3, 4);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(625, 320);
+            groupBox2.Padding = new Padding(3, 4, 3, 4);
+            groupBox2.Size = new Size(763, 427);
             groupBox2.TabIndex = 2;
             groupBox2.TabStop = false;
             groupBox2.Text = "Danh sách loại sản phẩm";
             // 
             // frmLoaiSanPham
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(649, 450);
+            ClientSize = new Size(782, 600);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
+            Margin = new Padding(3, 4, 3, 4);
             Name = "frmLoaiSanPham";
             Text = "LoaiSanPham";
             groupBox1.ResumeLayout(false);
@@ -210,5 +252,7 @@
         private GroupBox groupBox2;
         private DataGridViewTextBoxColumn ID;
         private DataGridViewTextBoxColumn TenLoai;
+        private Button btnXuat;
+        private Button btnNhap;
     }
 }

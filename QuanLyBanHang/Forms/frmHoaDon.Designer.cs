@@ -28,9 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle10 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle11 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle12 = new DataGridViewCellStyle();
             groupBox1 = new GroupBox();
             dataGridView = new DataGridView();
             HoaDonID = new DataGridViewTextBoxColumn();
@@ -45,8 +45,9 @@
             btnXoa = new Button();
             btnThoat = new Button();
             btnTimKiem = new Button();
-            btnXuat = new Button();
+            btnNhap = new Button();
             button1 = new Button();
+            btnXuat = new Button();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView).BeginInit();
             SuspendLayout();
@@ -57,7 +58,7 @@
             groupBox1.Dock = DockStyle.Top;
             groupBox1.Location = new Point(0, 0);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(1007, 222);
+            groupBox1.Size = new Size(1127, 222);
             groupBox1.TabIndex = 0;
             groupBox1.TabStop = false;
             groupBox1.Text = "Danh sách hóa đơn";
@@ -75,7 +76,7 @@
             dataGridView.Name = "dataGridView";
             dataGridView.ReadOnly = true;
             dataGridView.RowHeadersWidth = 51;
-            dataGridView.Size = new Size(1001, 196);
+            dataGridView.Size = new Size(1121, 196);
             dataGridView.TabIndex = 0;
             dataGridView.CellContentClick += dataGridView_CellContentClick;
             // 
@@ -106,9 +107,9 @@
             // NgayLap
             // 
             NgayLap.DataPropertyName = "NgayLap";
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle1.Format = "dd/MM/yyyy";
-            NgayLap.DefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle10.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle10.Format = "dd/MM/yyyy";
+            NgayLap.DefaultCellStyle = dataGridViewCellStyle10;
             NgayLap.HeaderText = "Ngày lập";
             NgayLap.MinimumWidth = 6;
             NgayLap.Name = "NgayLap";
@@ -117,12 +118,12 @@
             // TongTienHoaDon
             // 
             TongTienHoaDon.DataPropertyName = "TongTienHoaDon";
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle2.Font = new Font("Microsoft Sans Serif", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle2.ForeColor = Color.Blue;
-            dataGridViewCellStyle2.Format = "N0";
-            dataGridViewCellStyle2.NullValue = null;
-            TongTienHoaDon.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle11.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle11.Font = new Font("Microsoft Sans Serif", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle11.ForeColor = Color.Blue;
+            dataGridViewCellStyle11.Format = "N0";
+            dataGridViewCellStyle11.NullValue = null;
+            TongTienHoaDon.DefaultCellStyle = dataGridViewCellStyle11;
             TongTienHoaDon.HeaderText = "Tổng tiền";
             TongTienHoaDon.MinimumWidth = 6;
             TongTienHoaDon.Name = "TongTienHoaDon";
@@ -131,8 +132,8 @@
             // XemChiTiet
             // 
             XemChiTiet.DataPropertyName = "XemChiTiet";
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            XemChiTiet.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle12.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            XemChiTiet.DefaultCellStyle = dataGridViewCellStyle12;
             XemChiTiet.HeaderText = "Chi tiết";
             XemChiTiet.MinimumWidth = 6;
             XemChiTiet.Name = "XemChiTiet";
@@ -201,14 +202,15 @@
             btnTimKiem.Text = "Tìm kiếm...";
             btnTimKiem.UseVisualStyleBackColor = true;
             // 
-            // btnXuat
+            // btnNhap
             // 
-            btnXuat.Location = new Point(885, 249);
-            btnXuat.Name = "btnXuat";
-            btnXuat.Size = new Size(94, 29);
-            btnXuat.TabIndex = 1;
-            btnXuat.Text = "Xuất Excel...";
-            btnXuat.UseVisualStyleBackColor = true;
+            btnNhap.Location = new Point(873, 249);
+            btnNhap.Name = "btnNhap";
+            btnNhap.Size = new Size(116, 29);
+            btnNhap.TabIndex = 1;
+            btnNhap.Text = "Nhập Excel...";
+            btnNhap.UseVisualStyleBackColor = true;
+            btnNhap.Click += btnNhap_Click;
             // 
             // button1
             // 
@@ -220,12 +222,23 @@
             button1.UseVisualStyleBackColor = true;
             button1.Click += button1_Click;
             // 
+            // btnXuat
+            // 
+            btnXuat.Location = new Point(1006, 249);
+            btnXuat.Name = "btnXuat";
+            btnXuat.Size = new Size(94, 29);
+            btnXuat.TabIndex = 1;
+            btnXuat.Text = "Xuất Excel...";
+            btnXuat.UseVisualStyleBackColor = true;
+            btnXuat.Click += btnXuat_Click;
+            // 
             // frmHoaDon
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1007, 299);
+            ClientSize = new Size(1127, 299);
             Controls.Add(btnXuat);
+            Controls.Add(btnNhap);
             Controls.Add(btnTimKiem);
             Controls.Add(button1);
             Controls.Add(btnThoat);
@@ -253,7 +266,7 @@
         private Button btnXoa;
         private Button btnThoat;
         private Button btnTimKiem;
-        private Button btnXuat;
+        private Button btnNhap;
         private Button button1;
         private DataGridViewTextBoxColumn HoaDonID;
         private DataGridViewTextBoxColumn NhanVien;
@@ -261,5 +274,6 @@
         private DataGridViewTextBoxColumn NgayLap;
         private DataGridViewTextBoxColumn TongTienHoaDon;
         private DataGridViewLinkColumn XemChiTiet;
+        private Button btnXuat;
     }
 }
